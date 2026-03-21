@@ -122,6 +122,18 @@ def gen_signin_address(chosen4):
         urls.append(url)
     return urls
 
+# 列举出所有可用会次
+def list(data):
+    print("    company","time")
+    num = 0
+    for _ in data:
+        print(num, _['company'], _['time'])
+        num += 1
+# 自选四个
+def choose(data):
+    chosen = map(int,input("请输入要选择的场次号").split())
+    chosen4 = [data[i] for i in chosen]
+    return chosen4
 
 if __name__ == '__main__':
     url = 'https://job.hdu.edu.cn/teachin/index?do1=job.hdu.edu.cn&domain=hdu'
@@ -129,9 +141,13 @@ if __name__ == '__main__':
     data = []
     scrape_multi_pages(data, url)
     data = filter(data)
-    #print(data)
-    chosen4 = get_random_4_events(data)
-    #print(chosen4)
+    list(data)
+    ifrandom = int(input("自选场次（0） 或者 随机选择（1）:"))
+    if ifrandom == 0:
+        chosen4 = choose(data)
+    elif ifrandom == 1:
+        chosen4 = get_random_4_events(data)
+    list(chosen4)
     urls = gen_signin_address(chosen4)
     #print(urls)
     gen_signin_qrcodes(urls)
