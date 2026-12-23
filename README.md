@@ -3,7 +3,7 @@
 
 依赖安装  
 ```cmd
-pip install -r requirments.txt
+pip install -r requirements.txt
 ```
 
 基于签到二维码网址生成过于简单而制作  
